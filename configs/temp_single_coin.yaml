@@ -1,0 +1,41 @@
+exchange:
+  name: "toobit"
+
+symbols:
+  - "BTC/USDT"
+
+timeframes:
+  higher: "4h"
+  mid: "1h"
+  lower: "15m"
+  entry: "15m"
+
+backtest:
+  initial_balance: 10000
+  start_date: "2025-03-01"
+  end_date: "2025-03-31"
+  commission: 0.001
+  slippage: 0.0005
+
+risk:
+  max_risk_per_trade: 0.02
+  max_open_trades: 3
+
+smc:
+  use_kill_zones: true
+  use_liquidity_sweep: true
+  use_breaker_blocks: true
+  use_optimal_entry: true
+
+trailing_stop:
+  enabled: true
+
+partial_tp:
+  enabled: true
+
+ml:
+  enabled: true
+  confidence_threshold: 0.70   # کمی سخت‌گیرتر برای دقت بالاتر
+
+logging:
+  level: "INFO"

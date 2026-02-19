@@ -1,0 +1,16 @@
+============================================================
+      SMART MONEY BOT - BACKTEST REPORT
+============================================================
+
+📊 GENERAL STATS:
+------------------------------
+  total_trades                  : 0
+  message                       : No trades
+
+🥇 FIRST TOUCH ANALYSIS:
+------------------------------
+
+============================================================
+Charts saved to:
+  /root/SmartMoneyBot/backtest_results/equity_20260217_061419.png
+  None

@@ -1,0 +1,162 @@
+# ============================================
+# 🔧 EXCHANGE CONFIG
+# ============================================
+# پشتیبانی از: toobit, binance, bybit, okx, kucoin, ...
+exchange:
+  name: "toobit"
+  api_key: "YOUR_TOOBIT_API_KEY_HERE"
+  api_secret: "YOUR_TOOBIT_API_SECRET_HERE"
+  testnet: false
+
+# ============================================
+# 🪙 SYMBOLS
+# ============================================
+# فرمت Toobit: "BTCUSDT" یا "BTC/USDT"
+symbols:
+  - "BTC/USDT"
+  - "ETH/USDT"
+  - "SOL/USDT"
+  - "BNB/USDT"
+  - "XRP/USDT"
+
+# ============================================
+# ⏰ TIMEFRAMES
+# ============================================
+timeframes:
+  higher: "4h"
+  mid: "1h"
+  lower: "15m"
+  entry: "5m"
+
+# ============================================
+# ⚠️ RISK MANAGEMENT
+# ============================================
+risk:
+  max_risk_per_trade: 0.02
+  max_open_trades: 5
+  max_daily_loss: 0.06
+  max_drawdown: 0.15
+  risk_reward_min: 2.0
+  position_size_method: "kelly"
+  max_correlation: 0.7
+
+# ============================================
+# 📊 BACKTEST
+# ============================================
+backtest:
+  initial_balance: 10000
+  start_date: "2025-12-01"
+  end_date: "2025-11-31"
+  commission: 0.001
+  slippage: 0.0005
+
+# ============================================
+# 📝 PAPER TRADING
+# ============================================
+paper_trading:
+  initial_balance: 10000
+  data_source: "online"
+  update_interval: 60
+
+# ============================================
+# ⚡ LIVE TRADING
+# ============================================
+live_trading:
+  initial_balance: 10000
+  dry_run: true
+
+# ============================================
+# 🧠 SMC SETTINGS
+# ============================================
+smc:
+  swing_lookback: 10
+  ob_lookback: 20
+  fvg_min_size: 0.001
+  liquidity_lookback: 50
+  bos_confirmation: true
+  choch_confirmation: true
+  mitigation_threshold: 0.5
+  sweep_threshold: 0.002
+  use_premium_discount: true
+  use_kill_zones: true
+  use_wyckoff: true
+  use_liquidity_sweep: true
+  use_breaker_blocks: true
+  use_displacement: true
+  use_inducement: true
+  use_optimal_entry: true
+
+# ============================================
+# 📍 TRAILING STOP
+# ============================================
+trailing_stop:
+  enabled: true
+  method: "hybrid"
+  atr_multiplier: 2.0
+  breakeven_trigger: 0.01
+
+# ============================================
+# 🎯 PARTIAL TAKE PROFIT
+# ============================================
+partial_tp:
+  enabled: true
+  levels:
+    - risk_multiple: 1.0
+      close_pct: 0.50
+    - risk_multiple: 2.0
+      close_pct: 0.30
+    - risk_multiple: 3.0
+      close_pct: 0.20
+
+# ============================================
+# 🤖 ML SETTINGS
+# ============================================
+ml:
+  enabled: true
+  model_type: "ensemble"
+  retrain_interval: 168
+  min_samples: 500
+  confidence_threshold: 0.65
+  use_walk_forward: true
+  features:
+    - "trend_strength"
+    - "ob_quality"
+    - "fvg_size"
+    - "liquidity_distance"
+    - "volume_profile"
+    - "atr_ratio"
+    - "session_type"
+    - "rsi_14"
+    - "momentum_5"
+    - "displacement_strength"
+    - "wyckoff_phase"
+    - "premium_discount_zone"
+
+# ============================================
+# 🔔 NOTIFICATIONS
+# ============================================
+notifications:
+  telegram_token: ""
+  telegram_chat_id: ""
+  discord_webhook: ""
+  notify_on_signal: true
+  notify_on_trade: true
+  daily_report: true
+
+# ============================================
+# 📋 LOGGING
+# ============================================
+logging:
+  level: "INFO"
+  file: "logs/bot.log"
+  console: true
+
+# ============================================
+# 📊 VOLUME PROFILE
+# ============================================
+volume_profile:
+  enabled: true
+  bins: 50
+  value_area_pct: 70
+  hvn_threshold: 1.5
+  lvn_threshold: 0.5

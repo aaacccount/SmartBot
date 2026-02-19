@@ -1,0 +1,82 @@
+# ============================================
+# ⚡ ULTRA FAST BACKTEST - 1 YEAR = < 10 SECONDS
+# ============================================
+
+exchange:
+  name: "toobit"
+
+symbols:
+  - "BTC/USDT"
+  # اگه خواستی بعداً اضافه کنی:
+  # - "ETH/USDT"
+  # - "SOL/USDT"
+
+timeframes:
+  higher: "4h"
+  mid: "1h"
+  lower: "15m"
+  entry: "15m"
+
+backtest:
+  initial_balance: 10000
+  start_date: "2024-04-01"      # ۱ سال کامل (تغییر بده هر وقت خواستی)
+  end_date: "2025-04-01"
+  commission: 0.001
+  slippage: 0.0005
+
+risk:
+  max_risk_per_trade: 0.02
+  max_open_trades: 3
+  max_daily_loss: 0.06
+
+# فقط تو این زمان‌ها سیگنال چک بشه (London + NY Overlap = Kill Zone اصلی)
+kill_zone_only: true
+kill_zone_hours_utc:
+  - 11   # 11:30 UTC ≈ 15:00 تهران
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18   # 18:30 UTC ≈ 22:00 تهران
+
+smc:
+  use_kill_zones: true
+  use_liquidity_sweep: true
+  use_breaker_blocks: true
+  use_optimal_entry: true
+  use_inducement: true
+  use_displacement: true
+
+trailing_stop:
+  enabled: true
+  method: "hybrid"
+  atr_multiplier: 1.8
+
+partial_tp:
+  enabled: true
+  levels:
+    - risk_multiple: 1.0
+      close_pct: 0.50
+    - risk_multiple: 2.0
+      close_pct: 0.30
+    - risk_multiple: 3.0
+      close_pct: 0.20
+
+ml:
+  enabled: true
+  confidence_threshold: 0.75   # فقط سیگنال‌های خیلی قوی
+
+# کش دائمی اندیکاتورها + موازی‌سازی خودکار
+optimization:
+  cache_indicators: true          # این خط معجزه می‌کنه
+  cache_path: "cache/indicators/" # اولین بار ۲۰ ثانیه، بعدش زیر ۵ ثانیه
+  multiprocessing: true           # هر سمبل تو یه هسته جدا
+  pre_filter_signals: true        # فقط کندل‌های دارای BOS/CHoCH/FVG/Liquidity بره تو Brain
+  wacaf_filter: true              # فقط وقتی بازار زنده است سیگنال بگیره
+  min_wacaf_percent: 1.8          # کمتر از ۱.۸٪ نوسان هفتگی → رنج → سیگنال نمی‌گیره
+
+logging:
+  level: "INFO"
+  file: "logs/backtest_ultra.log"
